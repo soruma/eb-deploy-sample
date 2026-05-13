@@ -1,0 +1,38 @@
+services:
+  django-todo:
+    build: .
+    container_name: django-todo
+    ports:
+      - "8000:8000"
+    environment:
+      DB_ENGINE: django.db.backends.mysql
+      DB_NAME: mydb
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_HOST: mysql
+      DB_PORT: 3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    command: bash -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0.36
+    container_name: ministack-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoアプリ</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>To Do アプリ</h1>
+        
+        <div class="form-section">
+            <h2>新規タスク作成</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="title">タイトル:</label>
+                    <input type="text" id="title" name="title" required placeholder="タスクのタイトル">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">説明:</label>
+                    <textarea id="description" name="description" placeholder="詳細説明（オプション）" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">カテゴリ:</label>
+                        <input type="text" id="category" name="category" placeholder="カテゴリ（オプション）">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deadline">期限日:</label>
+                        <input type="date" id="deadline" name="deadline">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">タスクを追加</button>
+            </form>
+        </div>
+        
+        <div class="tasks-section">
+            <h2>タスク一覧</h2>
+            <div class="filter-section">
+                <button class="filter-btn" data-filter="all">すべて</button>
+                <button class="filter-btn" data-filter="NOT_STARTED">未着手</button>
+                <button class="filter-btn" data-filter="IN_PROGRESS">処理中</button>
+                <button class="filter-btn" data-filter="COMPLETED">完了</button>
+            </div>
+            
+            <div id="tasksList" class="tasks-list">
+                <!-- タスクがここに動的に挿入される -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
