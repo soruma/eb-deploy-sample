@@ -1,0 +1,90 @@
+name: Deploy to Elastic Beanstalk
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  APP_NAME: django-todo-app
+  ENV_NAME: django-todo-env
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Create application bundle
+        run: |
+          zip -r deploy.zip . \
+            -x "*.git*" \
+            -x ".github/*" \
+            -x "data/*" \
+            -x "infrastructure/*" \
+            -x "docker-compose.yml"
+
+      - name: Get EB S3 bucket
+        id: s3
+        run: |
+          BUCKET=$(aws elasticbeanstalk create-storage-location --query 'S3Bucket' --output text)
+          echo "bucket=$BUCKET" >> $GITHUB_OUTPUT
+
+      - name: Upload bundle to S3
+        run: |
+          aws s3 cp deploy.zip \
+            s3://${{ steps.s3.outputs.bucket }}/${{ env.APP_NAME }}/${{ github.sha }}.zip
+
+      - name: Create application version
+        run: |
+          aws elasticbeanstalk create-application-version \
+            --application-name ${{ env.APP_NAME }} \
+            --version-label ${{ github.sha }} \
+            --source-bundle \
+              S3Bucket=${{ steps.s3.outputs.bucket }},S3Key=${{ env.APP_NAME }}/${{ github.sha }}.zip \
+            --no-auto-create-application
+
+      - name: Deploy to Elastic Beanstalk
+        env:
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          VERSION_LABEL: ${{ github.sha }}
+          ENV_NAME: ${{ env.ENV_NAME }}
+        run: |
+          python3 << 'EOF'
+          import json, os, subprocess
+
+          settings = [
+              {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_NAME",     "Value": os.environ["DB_NAME"]},
+              {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_USER",     "Value": os.environ["DB_USER"]},
+              {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_PASSWORD", "Value": os.environ["DB_PASSWORD"]},
+              {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_HOST",     "Value": os.environ["DB_HOST"]},
+              {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_PORT",     "Value": os.environ["DB_PORT"]},
+          ]
+
+          with open("option-settings.json", "w") as f:
+              json.dump(settings, f)
+
+          subprocess.run([
+              "aws", "elasticbeanstalk", "update-environment",
+              "--environment-name", os.environ["ENV_NAME"],
+              "--version-label",    os.environ["VERSION_LABEL"],
+              "--option-settings",  "file://option-settings.json",
+          ], check=True)
+          EOF
+
+      - name: Wait for environment update
+        run: |
+          aws elasticbeanstalk wait environment-updated \
+            --environment-names ${{ env.ENV_NAME }}

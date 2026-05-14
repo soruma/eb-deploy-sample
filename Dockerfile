@@ -14,16 +14,10 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# アプリケーションコードをコピー
 COPY . .
 
-# 静的ファイルを収集
-RUN python manage.py collectstatic --noinput || true
+RUN python manage.py collectstatic --noinput
 
-# マイグレーション実行
-RUN python manage.py migrate || true
-
-# 開発サーバーを起動
 EXPOSE 8000
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["bash", "-c", "python manage.py migrate && gunicorn --bind 0.0.0.0:8000 --workers 2 todo_project.wsgi:application"]

@@ -1,0 +1,699 @@
+{
+  "Resources": {
+    "EbWorkspaceVPC14D57ACF": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16",
+        "EnableDnsHostnames": true,
+        "EnableDnsSupport": true,
+        "InstanceTenancy": "default",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-vpc"
+          }
+        ]
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet1SubnetE9097E3A": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.0.0.0/24",
+        "MapPublicIpOnLaunch": true,
+        "Tags": [
+          {
+            "Key": "aws-cdk:subnet-name",
+            "Value": "Public"
+          },
+          {
+            "Key": "aws-cdk:subnet-type",
+            "Value": "Public"
+          },
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet1"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet1RouteTable7C626AF0": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet1"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet1RouteTableAssociation0EDE3F24": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1RouteTable7C626AF0"
+        },
+        "SubnetId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1SubnetE9097E3A"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet1DefaultRouteBCF112F9": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "GatewayId": {
+          "Ref": "EbWorkspaceVPCIGW33F53AED"
+        },
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1RouteTable7C626AF0"
+        }
+      },
+      "DependsOn": [
+        "EbWorkspaceVPCVPCGW059D931E"
+      ]
+    },
+    "EbWorkspaceVPCPublicSubnet1EIP5F544E0B": {
+      "Type": "AWS::EC2::EIP",
+      "Properties": {
+        "Domain": "vpc",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet1"
+          }
+        ]
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet1NATGatewayA156EE80": {
+      "Type": "AWS::EC2::NatGateway",
+      "Properties": {
+        "AllocationId": {
+          "Fn::GetAtt": [
+            "EbWorkspaceVPCPublicSubnet1EIP5F544E0B",
+            "AllocationId"
+          ]
+        },
+        "SubnetId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1SubnetE9097E3A"
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet1"
+          }
+        ]
+      },
+      "DependsOn": [
+        "EbWorkspaceVPCPublicSubnet1DefaultRouteBCF112F9",
+        "EbWorkspaceVPCPublicSubnet1RouteTableAssociation0EDE3F24"
+      ]
+    },
+    "EbWorkspaceVPCPublicSubnet2SubnetC412FFC3": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "MapPublicIpOnLaunch": true,
+        "Tags": [
+          {
+            "Key": "aws-cdk:subnet-name",
+            "Value": "Public"
+          },
+          {
+            "Key": "aws-cdk:subnet-type",
+            "Value": "Public"
+          },
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet2"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet2RouteTable94842679": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PublicSubnet2"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet2RouteTableAssociationD868D2CE": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet2RouteTable94842679"
+        },
+        "SubnetId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet2SubnetC412FFC3"
+        }
+      }
+    },
+    "EbWorkspaceVPCPublicSubnet2DefaultRouteED62C8FF": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "GatewayId": {
+          "Ref": "EbWorkspaceVPCIGW33F53AED"
+        },
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet2RouteTable94842679"
+        }
+      },
+      "DependsOn": [
+        "EbWorkspaceVPCVPCGW059D931E"
+      ]
+    },
+    "EbWorkspaceVPCPrivateSubnet1SubnetF5A112DD": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.0.2.0/24",
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "aws-cdk:subnet-name",
+            "Value": "Private"
+          },
+          {
+            "Key": "aws-cdk:subnet-type",
+            "Value": "Private"
+          },
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PrivateSubnet1"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet1RouteTableFEDD5764": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PrivateSubnet1"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet1RouteTableAssociation8F39A9B6": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet1RouteTableFEDD5764"
+        },
+        "SubnetId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet1SubnetF5A112DD"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet1DefaultRouteABD2A9E9": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "NatGatewayId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1NATGatewayA156EE80"
+        },
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet1RouteTableFEDD5764"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet2Subnet2944296C": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.0.3.0/24",
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "aws-cdk:subnet-name",
+            "Value": "Private"
+          },
+          {
+            "Key": "aws-cdk:subnet-type",
+            "Value": "Private"
+          },
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PrivateSubnet2"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet2RouteTable4762E06A": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-infrastructure/EbWorkspaceVPC/PrivateSubnet2"
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet2RouteTableAssociationC8B0C366": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet2RouteTable4762E06A"
+        },
+        "SubnetId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet2Subnet2944296C"
+        }
+      }
+    },
+    "EbWorkspaceVPCPrivateSubnet2DefaultRoute7BF94BD3": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "NatGatewayId": {
+          "Ref": "EbWorkspaceVPCPublicSubnet1NATGatewayA156EE80"
+        },
+        "RouteTableId": {
+          "Ref": "EbWorkspaceVPCPrivateSubnet2RouteTable4762E06A"
+        }
+      }
+    },
+    "EbWorkspaceVPCIGW33F53AED": {
+      "Type": "AWS::EC2::InternetGateway",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eb-workspace-vpc"
+          }
+        ]
+      }
+    },
+    "EbWorkspaceVPCVPCGW059D931E": {
+      "Type": "AWS::EC2::VPCGatewayAttachment",
+      "Properties": {
+        "InternetGatewayId": {
+          "Ref": "EbWorkspaceVPCIGW33F53AED"
+        },
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "WebServerSecurityGroupEFBF953E": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "Security group for Web Server",
+        "GroupName": "eb-workspace-web-sg",
+        "SecurityGroupEgress": [
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow all outbound traffic by default",
+            "IpProtocol": "-1"
+          }
+        ],
+        "SecurityGroupIngress": [
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow HTTP from anywhere",
+            "FromPort": 80,
+            "IpProtocol": "tcp",
+            "ToPort": 80
+          },
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow HTTPS from anywhere",
+            "FromPort": 443,
+            "IpProtocol": "tcp",
+            "ToPort": 443
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "DatabaseSecurityGroup7319C0F6": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "Security group for Aurora MySQL",
+        "GroupName": "eb-workspace-db-sg",
+        "SecurityGroupEgress": [
+          {
+            "CidrIp": "255.255.255.255/32",
+            "Description": "Disallow all traffic",
+            "FromPort": 252,
+            "IpProtocol": "icmp",
+            "ToPort": 86
+          }
+        ],
+        "VpcId": {
+          "Ref": "EbWorkspaceVPC14D57ACF"
+        }
+      }
+    },
+    "DatabaseSecurityGroupfromebworkspaceinfrastructureWebServerSecurityGroupE3FD35683306DB78A2DB": {
+      "Type": "AWS::EC2::SecurityGroupIngress",
+      "Properties": {
+        "Description": "Allow MySQL from Web Server",
+        "FromPort": 3306,
+        "GroupId": {
+          "Fn::GetAtt": [
+            "DatabaseSecurityGroup7319C0F6",
+            "GroupId"
+          ]
+        },
+        "IpProtocol": "tcp",
+        "SourceSecurityGroupId": {
+          "Fn::GetAtt": [
+            "WebServerSecurityGroupEFBF953E",
+            "GroupId"
+          ]
+        },
+        "ToPort": 3306
+      }
+    },
+    "AuroraMySQLClusterSubnetsD978BAC7": {
+      "Type": "AWS::RDS::DBSubnetGroup",
+      "Properties": {
+        "DBSubnetGroupDescription": "Subnets for AuroraMySQLCluster database",
+        "SubnetIds": [
+          {
+            "Ref": "EbWorkspaceVPCPrivateSubnet1SubnetF5A112DD"
+          },
+          {
+            "Ref": "EbWorkspaceVPCPrivateSubnet2Subnet2944296C"
+          }
+        ]
+      }
+    },
+    "AuroraMySQLClusterSecret231A8A44": {
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "Description": {
+          "Fn::Join": [
+            "",
+            [
+              "Generated by the CDK for stack: ",
+              {
+                "Ref": "AWS::StackName"
+              }
+            ]
+          ]
+        },
+        "GenerateSecretString": {
+          "ExcludeCharacters": " %+~`#$&*()|[]{}:;<>?!'/@\"\\",
+          "GenerateStringKey": "password",
+          "PasswordLength": 30,
+          "SecretStringTemplate": "{\"username\":\"admin\"}"
+        }
+      },
+      "UpdateReplacePolicy": "Delete",
+      "DeletionPolicy": "Delete"
+    },
+    "AuroraMySQLClusterSecretAttachment8439569D": {
+      "Type": "AWS::SecretsManager::SecretTargetAttachment",
+      "Properties": {
+        "SecretId": {
+          "Ref": "AuroraMySQLClusterSecret231A8A44"
+        },
+        "TargetId": {
+          "Ref": "AuroraMySQLCluster07727989"
+        },
+        "TargetType": "AWS::RDS::DBCluster"
+      }
+    },
+    "AuroraMySQLCluster07727989": {
+      "Type": "AWS::RDS::DBCluster",
+      "Properties": {
+        "CopyTagsToSnapshot": true,
+        "DBClusterIdentifier": "ebworkspace",
+        "DBClusterParameterGroupName": "default.aurora-mysql8.0",
+        "DBSubnetGroupName": {
+          "Ref": "AuroraMySQLClusterSubnetsD978BAC7"
+        },
+        "DatabaseName": "ebworkspace",
+        "Engine": "aurora-mysql",
+        "EngineVersion": "8.0.mysql_aurora.3.08.0",
+        "MasterUserPassword": {
+          "Fn::Join": [
+            "",
+            [
+              "{{resolve:secretsmanager:",
+              {
+                "Ref": "AuroraMySQLClusterSecret231A8A44"
+              },
+              ":SecretString:password::}}"
+            ]
+          ]
+        },
+        "MasterUsername": {
+          "Fn::Join": [
+            "",
+            [
+              "{{resolve:secretsmanager:",
+              {
+                "Ref": "AuroraMySQLClusterSecret231A8A44"
+              },
+              ":SecretString:username::}}"
+            ]
+          ]
+        },
+        "ServerlessV2ScalingConfiguration": {
+          "MaxCapacity": 1,
+          "MinCapacity": 0.5
+        },
+        "VpcSecurityGroupIds": [
+          {
+            "Fn::GetAtt": [
+              "DatabaseSecurityGroup7319C0F6",
+              "GroupId"
+            ]
+          }
+        ]
+      },
+      "UpdateReplacePolicy": "Snapshot",
+      "DeletionPolicy": "Snapshot"
+    },
+    "AuroraMySQLClusterPrimary99CFC66B": {
+      "Type": "AWS::RDS::DBInstance",
+      "Properties": {
+        "DBClusterIdentifier": {
+          "Ref": "AuroraMySQLCluster07727989"
+        },
+        "DBInstanceClass": "db.serverless",
+        "DBInstanceIdentifier": "ebworkspace-primary",
+        "Engine": "aurora-mysql",
+        "PromotionTier": 0,
+        "PubliclyAccessible": false
+      },
+      "DependsOn": [
+        "EbWorkspaceVPCPrivateSubnet1DefaultRouteABD2A9E9",
+        "EbWorkspaceVPCPrivateSubnet1RouteTableAssociation8F39A9B6",
+        "EbWorkspaceVPCPrivateSubnet2DefaultRoute7BF94BD3",
+        "EbWorkspaceVPCPrivateSubnet2RouteTableAssociationC8B0C366"
+      ],
+      "UpdateReplacePolicy": "Delete",
+      "DeletionPolicy": "Delete"
+    },
+    "AuroraMySQLClusterReplicaF67174DA": {
+      "Type": "AWS::RDS::DBInstance",
+      "Properties": {
+        "DBClusterIdentifier": {
+          "Ref": "AuroraMySQLCluster07727989"
+        },
+        "DBInstanceClass": "db.serverless",
+        "DBInstanceIdentifier": "ebworkspace-replica",
+        "Engine": "aurora-mysql",
+        "PromotionTier": 1,
+        "PubliclyAccessible": false
+      },
+      "DependsOn": [
+        "AuroraMySQLClusterPrimary99CFC66B",
+        "EbWorkspaceVPCPrivateSubnet1DefaultRouteABD2A9E9",
+        "EbWorkspaceVPCPrivateSubnet1RouteTableAssociation8F39A9B6",
+        "EbWorkspaceVPCPrivateSubnet2DefaultRoute7BF94BD3",
+        "EbWorkspaceVPCPrivateSubnet2RouteTableAssociationC8B0C366"
+      ],
+      "UpdateReplacePolicy": "Delete",
+      "DeletionPolicy": "Delete"
+    }
+  },
+  "Outputs": {
+    "VPCId": {
+      "Description": "VPC ID",
+      "Value": {
+        "Ref": "EbWorkspaceVPC14D57ACF"
+      }
+    },
+    "DatabaseClusterEndpoint": {
+      "Description": "Aurora MySQL Cluster Endpoint (Writer)",
+      "Value": {
+        "Fn::GetAtt": [
+          "AuroraMySQLCluster07727989",
+          "Endpoint.Address"
+        ]
+      }
+    },
+    "DatabaseReaderEndpoint": {
+      "Description": "Aurora MySQL Reader Endpoint (Read Replica)",
+      "Value": {
+        "Fn::GetAtt": [
+          "AuroraMySQLCluster07727989",
+          "ReadEndpoint.Address"
+        ]
+      }
+    },
+    "DatabaseName": {
+      "Description": "Database Name",
+      "Value": "ebworkspace"
+    },
+    "DatabaseSecretArn": {
+      "Description": "Database Secret ARN (contains credentials)",
+      "Value": {
+        "Ref": "AuroraMySQLClusterSecretAttachment8439569D"
+      }
+    },
+    "PublicSubnetIds": {
+      "Description": "Public Subnet IDs (for ELB) - comma separated",
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            {
+              "Ref": "EbWorkspaceVPCPublicSubnet1SubnetE9097E3A"
+            },
+            ",",
+            {
+              "Ref": "EbWorkspaceVPCPublicSubnet2SubnetC412FFC3"
+            }
+          ]
+        ]
+      }
+    },
+    "PrivateSubnetIds": {
+      "Description": "Private Subnet IDs (for EC2 instances) - comma separated",
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            {
+              "Ref": "EbWorkspaceVPCPrivateSubnet1SubnetF5A112DD"
+            },
+            ",",
+            {
+              "Ref": "EbWorkspaceVPCPrivateSubnet2Subnet2944296C"
+            }
+          ]
+        ]
+      }
+    },
+    "WebServerSecurityGroupId": {
+      "Description": "Security Group ID for EB Web Server instances",
+      "Value": {
+        "Fn::GetAtt": [
+          "WebServerSecurityGroupEFBF953E",
+          "GroupId"
+        ]
+      }
+    },
+    "DatabaseSecurityGroupId": {
+      "Description": "Security Group ID for Aurora MySQL",
+      "Value": {
+        "Fn::GetAtt": [
+          "DatabaseSecurityGroup7319C0F6",
+          "GroupId"
+        ]
+      }
+    }
+  },
+  "Parameters": {
+    "BootstrapVersion": {
+      "Type": "AWS::SSM::Parameter::Value<String>",
+      "Default": "/cdk-bootstrap/hnb659fds/version",
+      "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+    }
+  },
+  "Rules": {
+    "CheckBootstrapVersion": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Contains": [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                  ],
+                  {
+                    "Ref": "BootstrapVersion"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+        }
+      ]
+    }
+  }
+}

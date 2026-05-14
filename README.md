@@ -5,7 +5,7 @@ Django + MySQL + Redis + ministack で構成したタスク管理アプリです
 ## 構成
 
 | サービス | 説明 |
-|---|---|
+| --- | --- |
 | `django-todo` | Django 4.2 製の TODO アプリ（ポート 8000） |
 | `mysql` | MySQL 8.0 — タスクデータの永続化 |
 | `redis` | Redis 7 — ministack のバックエンド |
@@ -21,7 +21,7 @@ Django + MySQL + Redis + ministack で構成したタスク管理アプリです
 ## API エンドポイント
 
 | メソッド | パス | 説明 |
-|---|---|---|
+| --- | --- | --- |
 | GET | `/tasks/` | タスク一覧取得 |
 | POST | `/tasks/create/` | タスク作成 |
 | PUT | `/tasks/<id>/update/` | タスク更新 |
@@ -36,7 +36,7 @@ Django + MySQL + Redis + ministack で構成したタスク管理アプリです
 docker compose up -d
 ```
 
-起動後、http://localhost:8000 でアクセスできます。
+起動後、<http://localhost:8000> でアクセスできます。
 
 初回起動時は MySQL の準備が整うまで少し時間がかかります。
 
@@ -57,7 +57,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-起動後、http://localhost:8000 でアクセスできます。
+起動後、<http://localhost:8000> でアクセスできます。
 
 ## 停止
 

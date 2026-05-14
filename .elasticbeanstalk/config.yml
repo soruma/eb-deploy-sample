@@ -1,0 +1,9 @@
+branch-defaults:
+  main:
+    environment: django-todo-env
+global:
+  application_name: django-todo-app
+  default_platform: Docker running on 64bit Amazon Linux 2
+  default_region: us-east-1
+  sc: git
+  workspace_type: Application

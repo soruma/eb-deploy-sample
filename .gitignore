@@ -39,3 +39,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Elastic Beanstalk
+.elasticbeanstalk/saved_configs/

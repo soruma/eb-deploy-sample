@@ -1,0 +1,9 @@
+.venv/
+data/
+db.sqlite3
+__pycache__/
+*.pyc
+*.pyo
+staticfiles/
+.env
+.env.*
