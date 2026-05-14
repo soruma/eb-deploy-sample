@@ -42,3 +42,4 @@ Thumbs.db
 
 # Elastic Beanstalk
 .elasticbeanstalk/saved_configs/
+.elasticbeanstalk/app_versions/
