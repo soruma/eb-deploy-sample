@@ -207,11 +207,6 @@ export DB_HOST=$(aws cloudformation describe-stacks \
   --query 'Stacks[0].Outputs[?OutputKey==`DatabaseClusterEndpoint`].OutputValue' \
   --output text)
 
-export DB_READER_HOST=$(aws cloudformation describe-stacks \
-  --stack-name $STACK_NAME \
-  --query 'Stacks[0].Outputs[?OutputKey==`DatabaseReaderEndpoint`].OutputValue' \
-  --output text)
-
 export SECRET_ARN=$(aws cloudformation describe-stacks \
   --stack-name $STACK_NAME \
   --query 'Stacks[0].Outputs[?OutputKey==`DatabaseSecretArn`].OutputValue' \
@@ -227,14 +222,11 @@ export DB_USERNAME=$(echo $DB_CREDENTIALS | jq -r '.username')
 export DB_PASSWORD=$(echo $DB_CREDENTIALS | jq -r '.password')
 
 # Elastic Beanstalk に設定
-# RDS_HOSTNAME: Writer エンドポイント（書き込み用）
-# RDS_READER_HOSTNAME: Reader エンドポイント（読み取り用）
 eb setenv \
   RDS_DB_NAME=ebworkspace \
   RDS_USERNAME=$DB_USERNAME \
   RDS_PASSWORD=$DB_PASSWORD \
   RDS_HOSTNAME=$DB_HOST \
-  RDS_READER_HOSTNAME=$DB_READER_HOST \
   RDS_PORT=3306
 ```
 

@@ -59,6 +59,9 @@ jobs:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_HOST: ${{ secrets.DB_HOST }}
           DB_PORT: ${{ secrets.DB_PORT }}
+          VPC_ID: ${{ secrets.VPC_ID }}
+          VPC_SUBNETS: ${{ secrets.VPC_SUBNETS }}
+          VPC_ELB_SUBNETS: ${{ secrets.VPC_ELB_SUBNETS }}
           VERSION_LABEL: ${{ github.sha }}
           ENV_NAME: ${{ env.ENV_NAME }}
         run: |
@@ -71,6 +74,11 @@ jobs:
               {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_PASSWORD", "Value": os.environ["DB_PASSWORD"]},
               {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_HOST",     "Value": os.environ["DB_HOST"]},
               {"Namespace": "aws:elasticbeanstalk:application:environment", "OptionName": "DB_PORT",     "Value": os.environ["DB_PORT"]},
+              {"Namespace": "aws:ec2:vpc", "OptionName": "VPCId",                   "Value": os.environ["VPC_ID"]},
+              {"Namespace": "aws:ec2:vpc", "OptionName": "Subnets",                 "Value": os.environ["VPC_SUBNETS"]},
+              {"Namespace": "aws:ec2:vpc", "OptionName": "ELBSubnets",              "Value": os.environ["VPC_ELB_SUBNETS"]},
+              {"Namespace": "aws:ec2:vpc", "OptionName": "AssociatePublicIpAddress", "Value": "true"},
+              {"Namespace": "aws:ec2:vpc", "OptionName": "ELBScheme",               "Value": "public"},
           ]
 
           with open("option-settings.json", "w") as f:

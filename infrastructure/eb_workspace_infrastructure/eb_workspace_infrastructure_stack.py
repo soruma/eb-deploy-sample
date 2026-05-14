@@ -193,7 +193,7 @@ class EbWorkspaceInfrastructureStack(Stack):
         )
         CfnOutput(
             self,
-            "WebServerSubnetIds",
+            "PrivateSubnetIds",
             value=",".join(private_subnets.subnet_ids),
             description="Private Application Subnet IDs (for EC2 instances) - comma separated",
         )
